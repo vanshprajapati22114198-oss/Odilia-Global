@@ -1,0 +1,4 @@
+import express from 'express';import cors from 'cors';import helmet from 'helmet';import morgan from 'morgan';import dotenv from 'dotenv';import mongoose from 'mongoose';import auth from './routes/auth.js';import products from './routes/products.js';import orders from './routes/orders.js';
+dotenv.config();const app=express();app.use(helmet());app.use(cors({origin:process.env.FRONTEND_URL||'*'}));app.use(express.json());app.use(morgan('dev'));
+app.get('/health',(_,res)=>res.json({ok:true,brand:'ODILIA STYLE'}));app.use('/api/auth',auth);app.use('/api/products',products);app.use('/api/orders',orders);
+const port=process.env.PORT||4000;mongoose.connect(process.env.MONGO_URI||'mongodb://localhost:27017/odilia').then(()=>app.listen(port,()=>console.log('ODILIA API on '+port))).catch(e=>{console.error(e);process.exit(1)});

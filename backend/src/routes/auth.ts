@@ -1,0 +1,4 @@
+import {Router} from 'express';import bcrypt from 'bcryptjs';import jwt from 'jsonwebtoken';import User from '../models/User.js';const r=Router();
+r.post('/register',async(req,res)=>{const {name,email,password}=req.body;const hash=await bcrypt.hash(password,10);const user=await User.create({name,email,password:hash});res.json({token:jwt.sign({id:user.id},process.env.JWT_SECRET||'secret'),user:{name,email}})});
+r.post('/login',async(req,res)=>{const {email,password}=req.body;const user:any=await User.findOne({email});if(!user||!await bcrypt.compare(password,user.password))return res.status(401).json({message:'Invalid credentials'});res.json({token:jwt.sign({id:user.id},process.env.JWT_SECRET||'secret'),user:{name:user.name,email:user.email}})});
+r.get('/google',(_,res)=>res.json({message:'Connect Google OAuth client here'}));r.get('/facebook',(_,res)=>res.json({message:'Connect Facebook OAuth client here'}));export default r;

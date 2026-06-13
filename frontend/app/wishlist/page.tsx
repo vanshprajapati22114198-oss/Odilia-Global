@@ -1,0 +1,1 @@
+export default function Page(){return <main className="mx-auto max-w-5xl px-4 py-16"><h1 className="font-display text-6xl capitalize">wishlist</h1><p className="mt-6 rounded-[2rem] bg-white p-8 shadow-lux">Production-ready route scaffold for ODILIA STYLE with luxury branding, secure forms and API integration placeholders.</p></main>}
